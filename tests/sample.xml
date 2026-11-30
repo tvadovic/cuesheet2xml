@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<METADATA>
+<VERSION>a01</VERSION>
+  <work>
+    <Class>MUS_FM</Class>
+    <Artist>Domenique Dupont</Artist>
+    <Name>People on Sunday</Name>
+    <Writers>Dupont</Writers>
+    <CopyrightP>The Leaf Label</CopyrightP>
+    <YearP>2020</YearP>
+    <SK_IsMusic></SK_IsMusic>
+    <SK_IsText></SK_IsText>
+    <SKAuthor></SKAuthor>
+    <StartPos>0</StartPos>
+    <EndPos>254</EndPos>
+    <CopyrightC>The Leaf Label</CopyrightC>
+    <YearC>2020</YearC>
+  </work>
+  <work>
+    <Class>MUS_FM</Class>
+    <Artist>Slow Attack Ensemble</Artist>
+    <Name>Early Dawning</Name>
+    <Writers>Slow Attack Ensemble</Writers>
+    <CopyrightP>Mystic Roses</CopyrightP>
+    <YearP>2020</YearP>
+    <SK_IsMusic></SK_IsMusic>
+    <SK_IsText></SK_IsText>
+    <SKAuthor></SKAuthor>
+    <StartPos>254</StartPos>
+    <EndPos>508</EndPos>
+    <CopyrightC>Mystic Roses</CopyrightC>
+    <YearC>2020</YearC>
+  </work>
+  <work>
+    <Class>MUS_FM</Class>
+    <Artist>Jeremiah Chiu, Marta Sofia Honer</Artist>
+    <Name>Snacko</Name>
+    <Writers>Jeremiah Chiu, Marta Sofia Honer</Writers>
+    <CopyrightP>International Anthem</CopyrightP>
+    <YearP>2022</YearP>
+    <SK_IsMusic></SK_IsMusic>
+    <SK_IsText></SK_IsText>
+    <SKAuthor></SKAuthor>
+    <StartPos>508</StartPos>
+    <EndPos>762</EndPos>
+    <CopyrightC>International Anthem</CopyrightC>
+    <YearC>2022</YearC>
+  </work>
+  <work>
+    <Class>MUS_FM</Class>
+    <Artist>Wilson Tanner</Artist>
+    <Name>Further Than Your Headlights</Name>
+    <Writers>Wilson Tanner</Writers>
+    <CopyrightP>Wilson Tanner</CopyrightP>
+    <YearP>2016</YearP>
+    <SK_IsMusic></SK_IsMusic>
+    <SK_IsText></SK_IsText>
+    <SKAuthor></SKAuthor>
+    <StartPos>762</StartPos>
+    <EndPos>1016</EndPos>
+    <CopyrightC>Wilson Tanner</CopyrightC>
+    <YearC>2016</YearC>
+  </work>
+  <work>
+    <Class>MUS_FM</Class>
+    <Artist>Suso Saiz</Artist>
+    <Name>Nothing Ends 2018</Name>
+    <Writers>S. Saiz</Writers>
+    <CopyrightP>Suso Saiz/Mirrors place</CopyrightP>
+    <YearP>2019</YearP>
+    <SK_IsMusic></SK_IsMusic>
+    <SK_IsText></SK_IsText>
+    <SKAuthor></SKAuthor>
+    <StartPos>1016</StartPos>
+    <EndPos>1270</EndPos>
+    <CopyrightC>Suso Saiz/Mirrors place</CopyrightC>
+    <YearC>2019</YearC>
+  </work>
+  <work>
+    <Class>MUS_FM</Class>
+    <Artist>The Kyoto Connection</Artist>
+    <Name>Kamakura</Name>
+    <Writers>The Kyoto Connection</Writers>
+    <CopyrightP>The Kyoto Connection</CopyrightP>
+    <YearP>2018</YearP>
+    <SK_IsMusic></SK_IsMusic>
+    <SK_IsText></SK_IsText>
+    <SKAuthor></SKAuthor>
+    <StartPos>1270</StartPos>
+    <EndPos>1524</EndPos>
+    <CopyrightC>The Kyoto Connection</CopyrightC>
+    <YearC>2018</YearC>
+  </work>
+  <work>
+    <Class>MUS_FM</Class>
+    <Artist>Gigi Masin</Artist>
+    <Name>Hiris</Name>
+    <Writers>Masin</Writers>
+    <CopyrightP>Numero Group</CopyrightP>
+    <YearP>2026</YearP>
+    <SK_IsMusic></SK_IsMusic>
+    <SK_IsText></SK_IsText>
+    <SKAuthor></SKAuthor>
+    <StartPos>1524</StartPos>
+    <EndPos>1778</EndPos>
+    <CopyrightC>Numero Group</CopyrightC>
+    <YearC>2026</YearC>
+  </work>
+  <work>
+    <Class>MUS_FM</Class>
+    <Artist>Carlos Nino &amp; Friends</Artist>
+    <Name>Togetherness</Name>
+    <Writers>C. Nino</Writers>
+    <CopyrightP>International Anthem</CopyrightP>
+    <YearP>2021</YearP>
+    <SK_IsMusic></SK_IsMusic>
+    <SK_IsText></SK_IsText>
+    <SKAuthor></SKAuthor>
+    <StartPos>1778</StartPos>
+    <EndPos>2032</EndPos>
+    <CopyrightC>International Anthem</CopyrightC>
+    <YearC>2021</YearC>
+  </work>
+  <work>
+    <Class>MUS_FM</Class>
+    <Artist>Jonny Nash</Artist>
+    <Name>Moon Seed</Name>
+    <Writers>Jonny Nash</Writers>
+    <CopyrightP>Melody as Truth</CopyrightP>
+    <YearP>2025</YearP>
+    <SK_IsMusic></SK_IsMusic>
+    <SK_IsText></SK_IsText>
+    <SKAuthor></SKAuthor>
+    <StartPos>2032</StartPos>
+    <EndPos>2286</EndPos>
+    <CopyrightC>Melody as Truth</CopyrightC>
+    <YearC>2025</YearC>
+  </work>
+  <work>
+    <Class>MUS_FM</Class>
+    <Artist>Red Hot Org, Laraaji, Kronos Quartet, Sun Ra</Artist>
+    <Name>Daddys Gonna Tell You No Lie</Name>
+    <Writers>Sun Ra</Writers>
+    <CopyrightP>Red Hot Org</CopyrightP>
+    <YearP>2024</YearP>
+    <SK_IsMusic></SK_IsMusic>
+    <SK_IsText></SK_IsText>
+    <SKAuthor></SKAuthor>
+    <StartPos>2286</StartPos>
+    <EndPos>2540</EndPos>
+    <CopyrightC>Red Hot Org</CopyrightC>
+    <YearC>2024</YearC>
+  </work>
+  <work>
+    <Class>MUS_FM</Class>
+    <Artist>Jon Hassell</Artist>
+    <Name>Blue Ba-Ya</Name>
+    <Writers>Hassell</Writers>
+    <CopyrightP>Ndeya</CopyrightP>
+    <YearP>2026</YearP>
+    <SK_IsMusic></SK_IsMusic>
+    <SK_IsText></SK_IsText>
+    <SKAuthor></SKAuthor>
+    <StartPos>2540</StartPos>
+    <EndPos>2794</EndPos>
+    <CopyrightC>Ndeya</CopyrightC>
+    <YearC>2026</YearC>
+  </work>
+  <work>
+    <Class>MUS_FM</Class>
+    <Artist>H. Takahashi</Artist>
+    <Name>Dust</Name>
+    <Writers>H. Takahashi</Writers>
+    <CopyrightP>White Paddy Mountain</CopyrightP>
+    <YearP>2018</YearP>
+    <SK_IsMusic></SK_IsMusic>
+    <SK_IsText></SK_IsText>
+    <SKAuthor></SKAuthor>
+    <StartPos>2794</StartPos>
+    <EndPos>3048</EndPos>
+    <CopyrightC>White Paddy Mountain</CopyrightC>
+    <YearC>2018</YearC>
+  </work>
+</METADATA>

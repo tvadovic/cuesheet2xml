@@ -1,0 +1,9 @@
+{
+  "name": "cuesheet2xml",
+  "private": true,
+  "type": "module",
+  "description": "Playlist FM mixu → XML (webová aplikácia v jednom súbore)",
+  "scripts": {
+    "test": "node tests/run.mjs"
+  }
+}
