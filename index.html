@@ -69,7 +69,7 @@ tr.div td{padding:14px 6px 6px;font-weight:700;border-bottom:2px solid var(--ink
 
 <div class="step">
   <label for="file">1. Excel s playlistom</label>
-  <div class="hint" style="margin:0 0 10px">Stĺpce v tomto poradí (hlavička nie je potrebná): <b>Interpret · Skladba · Autori hudby · Vydavateľ · Rok</b>, prípadne ešte SK_IsMusic · SK_IsText · SKAuthor. Ak má tabuľka stĺpec so skutočnou dĺžkou skladby (mm:ss), časy sa vypočítajú z neho.</div>
+  <div class="hint" style="margin:0 0 10px">Stĺpce v tomto poradí (hlavička nie je potrebná): <b>Interpret · Skladba · Autori hudby · Vydavateľ · Rok</b>, prípadne ešte SK_IsMusic · SK_IsText · SKAuthor. Ak má tabuľka stĺpec so skutočnou dĺžkou skladby (mm:ss), časy sa vypočítajú z neho. Ak má tabuľka hlavičku, každý ďalší stĺpec sa zapíše do XML ako značka s rovnakým názvom (medzery → _), stĺpec Class nahradí predvolené MUS_FM; stĺpec, ktorého názov začína znakom #, sa vynechá.</div>
   <div class="drop" id="drop"><input type="file" id="file" accept=".xlsx,.csv,.tsv,.txt"><span id="fname">Ťukni a vyber .xlsx (alebo .csv)</span></div>
   <div class="hint" style="margin:12px 0 6px">…alebo v Google Sheets označ bunky so skladbami, skopíruj a vlož sem:</div>
   <textarea id="paste" rows="4" placeholder="Interpret	Skladba	Autori hudby	Vydavateľ	Rok"></textarea>
@@ -225,10 +225,20 @@ function detect(rows){
   for(const[k]of FIELDS)if(map[k]==null)map[k]=-1;
   return{rows,hi,head,map,recognized:best>0};
 }
+const FIXED_TAGS=['Class','Artist','Name','Writers','CopyrightP','YearP','SK_IsMusic','SK_IsText','SKAuthor','StartPos','EndPos','CopyrightC','YearC'];
+// header text -> XML tag name: spaces to _, drop characters an XML name cannot hold
+const tagName=h=>h.replace(/\s+/g,'_').replace(/[^\p{L}\p{N}_.-]/gu,'').replace(/^(?=[\d.-])/,'_');
+// header columns no field uses go to the XML under their own name; a header starting with # is skipped; no header = no extras
+function extraCols(tb){
+  if(tb.hi<0)return[];
+  const used=new Set(Object.values(tb.map)),taken=new Set(FIXED_TAGS),out=[];
+  (tb.rows[tb.hi]||[]).forEach((h,i)=>{h=cell(h);if(!h||h.startsWith('#')||used.has(i))return;const t=tagName(h);if(t&&!taken.has(t)){taken.add(t);out.push([i,t])}});
+  return out;
+}
 function toTracks(rows,tb){
   tb=tb||detect(rows);
-  const g=(r,k)=>tb.map[k]<0?'':cell(r[tb.map[k]]);
-  return rows.slice(tb.hi+1).filter(r=>r&&(g(r,'artist')||g(r,'name'))).map(r=>({artist:g(r,'artist'),name:g(r,'name'),writers:g(r,'writers'),label:g(r,'label'),year:g(r,'year').replace(/\.0+$/,''),isMusic:g(r,'isMusic'),isText:g(r,'isText'),skAuthor:g(r,'skAuthor'),cls:g(r,'cls'),len:tb.map.len<0?0:parseLen(r[tb.map.len])}));
+  const g=(r,k)=>tb.map[k]<0?'':cell(r[tb.map[k]]),ex=extraCols(tb);
+  return rows.slice(tb.hi+1).filter(r=>r&&(g(r,'artist')||g(r,'name'))).map(r=>({artist:g(r,'artist'),name:g(r,'name'),writers:g(r,'writers'),label:g(r,'label'),year:g(r,'year').replace(/\.0+$/,''),isMusic:g(r,'isMusic'),isText:g(r,'isText'),skAuthor:g(r,'skAuthor'),cls:g(r,'cls'),len:tb.map.len<0?0:parseLen(r[tb.map.len]),extra:ex.map(([i,k])=>[k,cell(r[i])])}));
 }
 const isLen=v=>typeof v==='number'?v>0&&v<1:/^\d{1,3}:\d{2}(:\d{2})?$/.test(cell(v));
 // track length in seconds: mm:ss text, or an Excel time (fraction of a day); 2:05 stored as h:mm is read as 2 min 5 s
@@ -250,7 +260,7 @@ const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'
 function writeXml(items){
   let x='<?xml version="1.0" encoding="UTF-8"?>\n<METADATA>\n<VERSION>a01</VERSION>\n';
   items.forEach(({t,s,e})=>{
-    const f=[['Class',t.cls||'MUS_FM'],['Artist',t.artist],['Name',t.name],['Writers',t.writers],['CopyrightP',t.label],['YearP',t.year],['SK_IsMusic',t.isMusic],['SK_IsText',t.isText],['SKAuthor',t.skAuthor],['StartPos',s],['EndPos',e],['CopyrightC',t.label],['YearC',t.year]];
+    const f=[['Class',t.cls||'MUS_FM'],['Artist',t.artist],['Name',t.name],['Writers',t.writers],['CopyrightP',t.label],['YearP',t.year],['SK_IsMusic',t.isMusic],['SK_IsText',t.isText],['SKAuthor',t.skAuthor],['StartPos',s],['EndPos',e],['CopyrightC',t.label],['YearC',t.year],...(t.extra||[])];
     x+='  <work>\n'+f.map(([k,v])=>`    <${k}>${esc(v)}</${k}>\n`).join('')+'  </work>\n'});
   return x+'</METADATA>';
 }
@@ -344,9 +354,9 @@ function render(){
   else{xmlText2='';$('splitHint').textContent=$('split').value.trim()&&ok?`Koniec 1. časti musí byť medzi 0:00 a ${fmt(total)}.`:'Čas v mixe, kde sa program rozdelí. Dostaneš dve XML, obe s rovnakým offsetom. Skladba na hranici ostane v časti, kde hrá dlhšie: v 1. časti dohrá celá, v 2. časti začne na 0 + offset.'}
   partOf=items.map(x=>x.part);
   $('row2').hidden=$('xml2').hidden=!doSplit;$('dl').textContent=doSplit?'Stiahnuť 1. časť':'Stiahnuť XML';$('copy').textContent=doSplit?'Kopírovať 1. časť':'Kopírovať';
-  const per=ok?total/tracks.length:0;
+  const per=ok?total/tracks.length:0,ext=tbl?extraCols(tbl).map(e=>e[1]):[];
   $('bar').innerHTML=tracks.map(t=>`<span style="flex-grow:${ok?Math.max(1,t.end-t.start):1}"></span>`).join('');
-  $('barInfo').textContent=`${tracks.length} skladieb`+(ok?(useA?' · časy podľa audia, skontroluj prechody tlačidlom ▶':useL?` · časy podľa dĺžok skladieb, spolu ${fmt(sumLen)}`:` · ${per%1?'cca ':''}${fmt(Math.round(per))} na skladbu`):'');
+  $('barInfo').textContent=`${tracks.length} skladieb`+(ok?(useA?' · časy podľa audia, skontroluj prechody tlačidlom ▶':useL?` · časy podľa dĺžok skladieb, spolu ${fmt(sumLen)}`:` · ${per%1?'cca ':''}${fmt(Math.round(per))} na skladbu`):'')+(ext.length?` · navyše do XML: ${ext.join(', ')}`:'');
   $('rows').innerHTML=tracks.map((t,i)=>{const it=items[i];
     const div=doSplit&&(i===0||it.part!==items[i-1].part)?`<tr class="div"><td colspan="5">${it.part}. časť</td></tr>`:'';
     return div+`<tr><td>${i+1}</td><td>${esc(t.artist)}</td><td>${esc(t.name)}</td><td class="t">${!ok?'':useA&&i>0?`<input class="tin" data-i="${i}" value="${fmt(it.s)}" inputmode="decimal" aria-label="Začiatok skladby ${i+1}"><button class="play" data-t="${t.start}" aria-label="Prehrať prechod">▶</button>`:fmt(it.s)}</td><td class="t">${ok?fmt(it.e):''}</td></tr>`}).join('');
