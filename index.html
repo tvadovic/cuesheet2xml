@@ -193,8 +193,8 @@ function readCsv(txt){
 
 // ---------- Mapping ----------
 const norm=s=>String(s??'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]/g,'');
-const FIELDS=[['artist','Interpret'],['name','Skladba'],['writers','Autori hudby'],['label','Vydavateľ'],['year','Rok'],['isMusic','SK_IsMusic'],['isText','SK_IsText'],['skAuthor','SKAuthor'],['len','Dĺžka skladby']];
-const SYN={artist:['artist','artists','interpret','interpreti','umelec','vykonavatel','performer','kapela','band'],name:['trackname','nazovskladby','nazov','skladba','track','title','song','piesen','titul','name'],writers:['autorihudby','autorhudby','skladatel','skladatelia','composer','composers','writer','writers','autori','autor','hudba'],label:['vydavatel','vydavatelstvo','label','publisher','copyright','copyrightp'],year:['rokvydania','rok','year','yearp'],isMusic:['skismusic','ismusic'],isText:['skistext','istext'],skAuthor:['skauthor'],len:['skutocnadlzkaskladby','dlzkaskladby','dlzka','length','duration','trvanie','stopaz']};
+const FIELDS=[['artist','Interpret'],['name','Skladba'],['writers','Autori hudby'],['label','Vydavateľ'],['year','Rok'],['isMusic','SK_IsMusic'],['isText','SK_IsText'],['skAuthor','SKAuthor'],['cls','Class'],['len','Dĺžka skladby']];
+const SYN={artist:['artist','artists','interpret','interpreti','umelec','vykonavatel','performer','kapela','band'],name:['trackname','nazovskladby','nazov','skladba','track','title','song','piesen','titul','name'],writers:['autorihudby','autorhudby','skladatel','skladatelia','composer','composers','writer','writers','autori','autor','hudba'],label:['vydavatel','vydavatelstvo','label','publisher','copyright','copyrightp'],year:['rokvydania','rok','year','yearp'],isMusic:['skismusic','ismusic'],isText:['skistext','istext'],skAuthor:['skauthor'],cls:['class','trieda'],len:['skutocnadlzkaskladby','dlzkaskladby','dlzka','length','duration','trvanie','stopaz']};
 const cell=v=>v==null?'':String(v).trim();
 let saved={};try{saved=JSON.parse(localStorage.getItem('colmap')||'{}')}catch(_){}
 function guessField(h,taken){
@@ -220,7 +220,7 @@ function detect(rows){
     const data=rows.filter(r=>r&&r.some(c=>cell(c)));let lc=-1;
     for(let c=0;c<width&&lc<0;c++){const v=data.map(r=>r[c]).filter(x=>cell(x));if(v.length&&v.filter(isLen).length>=v.length*0.8)lc=c}
     const cols=[...Array(width).keys()].filter(c=>c!==lc);
-    FIELDS.filter(([k])=>k!=='len').forEach(([k],i)=>{if(i<cols.length)map[k]=cols[i]});map.len=lc;
+    FIELDS.filter(([k])=>k!=='len'&&k!=='cls').forEach(([k],i)=>{if(i<cols.length)map[k]=cols[i]});map.len=lc;
   }
   for(const[k]of FIELDS)if(map[k]==null)map[k]=-1;
   return{rows,hi,head,map,recognized:best>0};
@@ -228,7 +228,7 @@ function detect(rows){
 function toTracks(rows,tb){
   tb=tb||detect(rows);
   const g=(r,k)=>tb.map[k]<0?'':cell(r[tb.map[k]]);
-  return rows.slice(tb.hi+1).filter(r=>r&&(g(r,'artist')||g(r,'name'))).map(r=>({artist:g(r,'artist'),name:g(r,'name'),writers:g(r,'writers'),label:g(r,'label'),year:g(r,'year').replace(/\.0+$/,''),isMusic:g(r,'isMusic'),isText:g(r,'isText'),skAuthor:g(r,'skAuthor'),len:tb.map.len<0?0:parseLen(r[tb.map.len])}));
+  return rows.slice(tb.hi+1).filter(r=>r&&(g(r,'artist')||g(r,'name'))).map(r=>({artist:g(r,'artist'),name:g(r,'name'),writers:g(r,'writers'),label:g(r,'label'),year:g(r,'year').replace(/\.0+$/,''),isMusic:g(r,'isMusic'),isText:g(r,'isText'),skAuthor:g(r,'skAuthor'),cls:g(r,'cls'),len:tb.map.len<0?0:parseLen(r[tb.map.len])}));
 }
 const isLen=v=>typeof v==='number'?v>0&&v<1:/^\d{1,3}:\d{2}(:\d{2})?$/.test(cell(v));
 // track length in seconds: mm:ss text, or an Excel time (fraction of a day); 2:05 stored as h:mm is read as 2 min 5 s
@@ -250,7 +250,7 @@ const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'
 function writeXml(items){
   let x='<?xml version="1.0" encoding="UTF-8"?>\n<METADATA>\n<VERSION>a01</VERSION>\n';
   items.forEach(({t,s,e})=>{
-    const f=[['Class','MUS_FM'],['Artist',t.artist],['Name',t.name],['Writers',t.writers],['CopyrightP',t.label],['YearP',t.year],['SK_IsMusic',t.isMusic],['SK_IsText',t.isText],['SKAuthor',t.skAuthor],['StartPos',s],['EndPos',e],['CopyrightC',t.label],['YearC',t.year]];
+    const f=[['Class',t.cls||'MUS_FM'],['Artist',t.artist],['Name',t.name],['Writers',t.writers],['CopyrightP',t.label],['YearP',t.year],['SK_IsMusic',t.isMusic],['SK_IsText',t.isText],['SKAuthor',t.skAuthor],['StartPos',s],['EndPos',e],['CopyrightC',t.label],['YearC',t.year]];
     x+='  <work>\n'+f.map(([k,v])=>`    <${k}>${esc(v)}</${k}>\n`).join('')+'  </work>\n'});
   return x+'</METADATA>';
 }

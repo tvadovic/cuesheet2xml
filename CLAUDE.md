@@ -24,7 +24,7 @@ Webová aplikácia pre rádio: z playlistu FM mixu vyrobí XML s metadátami skl
   </work>
 </METADATA>   ← bez koncového \n
 ```
-Prázdne hodnoty ako `<Tag></Tag>`, `&` `<` `>` escapované. SK_IsMusic/SK_IsText sa zapisujú tak, ako sú v tabuľke (napr. `TRUE`; booleany z .xlsx → `TRUE`/`FALSE`).
+`Class` = hodnota zo stĺpca „Class“/„Trieda“, ak ho tabuľka má a bunka nie je prázdna, inak `MUS_FM` (v režime bez hlavičky sa Class nepriraďuje). Prázdne hodnoty ako `<Tag></Tag>`, `&` `<` `>` escapované. SK_IsMusic/SK_IsText sa zapisujú tak, ako sú v tabuľke (napr. `TRUE`; booleany z .xlsx → `TRUE`/`FALSE`).
 
 ## Vstup (krok 1)
 
